@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Fonts */
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Custom Styles */
+@layer base {
+  * {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  /* Button Styles */
+  .btn-primary {
+    @apply px-6 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-medium rounded-xl 
+           hover:from-primary-600 hover:to-primary-700 active:scale-95 transition-all duration-200 
+           shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-2.5 bg-white text-slate-700 font-medium rounded-xl border-2 border-slate-200
+           hover:border-primary-500 hover:text-primary-600 active:scale-95 transition-all duration-200
+           shadow-md hover:shadow-lg;
+  }
+  
+  .btn-outline {
+    @apply px-5 py-2 bg-transparent text-primary-600 font-medium rounded-lg border-2 border-primary-500
+           hover:bg-primary-50 active:scale-95 transition-all duration-200;
+  }
+  
+  .btn-sm {
+    @apply px-4 py-1.5 text-sm bg-slate-100 text-slate-700 font-medium rounded-lg
+           hover:bg-slate-200 active:scale-95 transition-all duration-200;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300;
+  }
+  
+  .card-dark {
+    @apply bg-dark-card rounded-2xl shadow-lg p-6 hover:shadow-2xl transition-all duration-300;
+  }
+  
+  .game-card {
+    @apply card relative overflow-hidden cursor-pointer transform hover:scale-105 hover:-translate-y-1;
+  }
+  
+  .game-card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-500 to-purple-500;
+  }
+
+  /* Input Styles */
+  .input-field {
+    @apply px-4 py-2 border-2 border-slate-200 rounded-lg focus:border-primary-500 
+           focus:outline-none focus:ring-2 focus:ring-primary-200 transition-all;
+  }
+  
+  /* Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  
+  .badge-success {
+    @apply badge bg-green-100 text-green-700;
+  }
+  
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-700;
+  }
+  
+  .badge-danger {
+    @apply badge bg-red-100 text-red-700;
+  }
+  
+  .badge-info {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+}
+
+/* Dark Theme */
+.dark {
+  @apply bg-dark-bg text-slate-100;
+}
+
+.dark .card {
+  @apply bg-dark-card text-slate-100;
+}
+
+.dark .btn-secondary {
+  @apply bg-dark-hover text-slate-100 border-slate-600 hover:border-primary-500;
+}
+
+.dark .input-field {
+  @apply bg-dark-hover text-slate-100 border-slate-600;
+}
+
+/* Animations */
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.4s ease-out;
+}
+
+.animate-slide-down {
+  animation: slideInDown 0.4s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Game Canvas Styles */
+.game-canvas {
+  @apply rounded-2xl shadow-2xl border-4 border-slate-100 bg-gradient-to-br from-slate-50 to-slate-100;
+}
+
+.dark .game-canvas {
+  @apply border-slate-700 bg-gradient-to-br from-slate-800 to-slate-900;
+}
+
+/* Victory Modal */
+.victory-modal {
+  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 animate-fade-in;
+}
+
+.victory-content {
+  @apply bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl animate-scale-in;
+}
+
+.dark .victory-content {
+  @apply bg-dark-card;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+.dark ::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-600;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500;
+}
+
+/* Loading Spinner */
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #06b6d4;
+  width: 40px;
+  height: 40px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
